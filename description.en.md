@@ -4,6 +4,8 @@
 
 We are building Tom Riddle, an AI tutor that explains to kids how to solve linear equations. It is a web app.
 
+**The main requirement:** it works on an iPad and passes its tests in Safari.
+
 ## Built with
 
 - **tldraw** (the free version, tldraw 3) for the page the student writes on.
@@ -24,7 +26,9 @@ design system step by step.
    make it.
 4. His hints are concrete. For 3x − 1 = 2 he may suggest moving the −1 across the equals sign. At that moment the −1 on
    the left side turns red and pulses.
-5. Tom's explanations are spoken aloud with ElevenLabs.
+5. Tom's explanations are spoken aloud with ElevenLabs. His voice should sound like Tom Riddle as played by Christian
+   Coulson in *Harry Potter and the Chamber of Secrets*.
+6. The student can also talk instead of writing: they dictate a question or an equation, and Tom answers aloud.
 
 ## Equations become interactive: the frameless widget
 
