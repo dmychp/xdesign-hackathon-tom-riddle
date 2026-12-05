@@ -10,6 +10,11 @@ We are building Tom Riddle, an AI tutor that explains to kids how to solve linea
 
 - **tldraw** (the free version, tldraw 3) for the page the student writes on.
 - **ElevenLabs** for the tutor's voice.
+- **react-pageflip** (MIT, the React wrapper of StPageFlip) to turn the diary's pages with a curling-paper animation.
+  It turns the live page with its tldraw canvas, not a picture of it. Its own gestures are off
+  (`useMouseEvents: false`) so they do not get in the way of drawing; pages are turned from code. The book always shows
+  a two-page spread: in portrait mode the library turns a copy of the page, and the canvas on it is blank. Before we
+  build on it, a prototype checks tldraw inside react-pageflip on an iPad in Safari.
 
 ## Look and feel
 
