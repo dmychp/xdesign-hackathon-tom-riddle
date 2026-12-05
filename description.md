@@ -34,6 +34,7 @@ It is a web app that runs on an iPad with an Apple Pencil, and on any laptop.
 - **tldraw** (the free version, tldraw 3) for the diary page the pupil writes on.
 - **ElevenLabs** for the diary's voice: an original, designed character voice (warm, quiet, a little mysterious), not an
   imitation of any actor.
+- **Claude Opus 5.5** for the diary itself: it reads the pupil's handwriting and writes the replies.
 
 ## Look and feel
 
@@ -55,10 +56,14 @@ system step by step.
 
 ## The flow
 
-1. The pupil writes an equation into the diary with a stylus (an Apple Pencil on an iPad), or types it on a laptop.
-2. For every question the pupil writes on the page, the diary writes back (see "The diary writes back" above).
+1. The pupil writes an equation into the diary with a stylus (an Apple Pencil on an iPad), or types it on a laptop. It
+   can be any equation the widget takes; 3x − 1 = 2 is only the example used here.
+2. The diary speaks only when asked. When a step is unclear, the pupil asks: writes the question by hand or types it.
+   Before asking, they can mark what the question is about with an arrow, a pencil circle or the tldraw highlighter, but
+   they do not have to. The diary writes back (see "The diary writes back" above).
 3. The diary never gives the answer. It takes the pupil only as far as the next step.
-4. Hints get more concrete only when needed (the hint ladder):
+4. Hints get more concrete only when needed (the hint ladder). Each time the pupil asks again, the diary goes one rung
+   up:
    1. **A question.** "What is in the way of the 3x?"
    2. **A pointer.** The −1 on the left side turns red and pulses.
    3. **A concrete step.** "Try moving the −1 across the equals sign."
@@ -128,10 +133,10 @@ once, and the counter changes in one step.
 
 ### In the demo
 
-The inkwell starts with 13 letters. The pupil solves 3x − 1 = 2 with the first two hints only (the question and the red
-pulse): 4 for solving, 3 for the lines, 3 for solving on their own, so the score is 10 and the inkwell fills to 23. The
-pupil spends the 23 letters on the first memory, "I sailed with a captain once", and the diary writes it onto the canvas,
-letter by letter, as the inkwell drains to 0.
+The inkwell starts with 100 letters. The pupil solves 3x − 1 = 2 with the first two hints only (the question and the red
+pulse): 4 for solving, 3 for the lines, 3 for solving on their own, so the score is 10 and the inkwell fills to 110. The
+pupil spends 23 letters on the first memory, "I sailed with a captain once", and the diary writes it onto the canvas,
+letter by letter, as the inkwell drains to 87.
 
 ## Equations become interactive: the frameless widget
 
@@ -263,5 +268,6 @@ shop. A backup screen recording of the hero path is ready in case the live demo 
 ## Next
 
 - **Teach the diary:** the diary "forgets" a rule and makes a mistake on purpose; the pupil catches and explains it.
+- **Asking by voice:** the pupil says the question aloud instead of writing it.
 - More equation types, then other topics.
 - A view for teachers and parents that shows how a pupil's thinking develops.
