@@ -33,8 +33,8 @@ The designers are building the diary's design system step by step.
 1. The student puts an equation into the diary: pastes a screenshot or a picture, or writes it by hand with a stylus
    (an Apple Pencil on an iPad works, because it is a web app).
 2. Tom speaks only when asked: he never speaks on his own. When a step is unclear, the student asks him: writes the
-   question by hand, types it, or says it aloud. Tom answers that question with an explanation, either in handwriting or
-   as printed text. We have not decided which yet.
+   question by hand, types it, or says it aloud. Tom answers that question with a written explanation in his font,
+   [Great Vibes](https://fonts.google.com/specimen/Great+Vibes).
 3. Tom never gives the answer. He takes the student only as far as the next step, showing what to think about to
    make it.
 4. His hints are concrete. For 3x − 1 = 2 he may suggest moving the −1 across the equals sign. At that moment the −1 on
