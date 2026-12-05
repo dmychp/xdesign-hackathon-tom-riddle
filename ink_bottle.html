@@ -1,0 +1,279 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Чернильница</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+  /* Layout: rounded faceted glass inkwell as a game progress meter, step counter and demo controls underneath */
+  :root {
+    --paper: #f3dfb6;
+    --line: #26262b;
+    --ink: #17171b;
+    --display: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
+    --body: "IM Fell English", "Iowan Old Style", Georgia, serif;
+    color-scheme: light;
+  }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(ellipse at center, #f6e6c2 30%, #e6c48c 120%) var(--paper);
+    color: #3a2410; font-family: var(--body);
+    display: grid; place-items: center;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
+  }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 420px; padding-block: 16px; }
+  svg { width: 100%; height: auto; max-height: 64vh; overflow: visible; }
+  .counter { font-family: var(--display); font-size: 26px; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+  .counter small { font-family: var(--body); font-style: italic; font-size: 17px; letter-spacing: 0; opacity: .7; margin-left: 6px; }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 17px; }
+  button {
+    font: inherit; color: #3a2410; background: rgba(255, 244, 220, .7);
+    border: 2px solid #3a2410; border-radius: 14px 10px 13px 9px;
+    padding: 6px 16px; cursor: pointer;
+  }
+  button.primary { background: var(--ink); color: #f6e6c2; border-color: var(--ink); }
+  button:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible, select:focus-visible { outline: 2px dashed #3a2410; outline-offset: 3px; }
+  label { display: flex; gap: 6px; align-items: center; font-style: italic; }
+  select { font: inherit; color: #3a2410; background: rgba(255, 244, 220, .7); border: 2px solid #3a2410; border-radius: 8px; padding: 2px 6px; }
+  .demo { font-size: 13px; font-style: italic; opacity: .6; text-align: center; }
+</style>
+
+<div class="stage">
+  <svg id="art" viewBox="0 0 300 360" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Прогресс шагов">
+    <defs>
+      <!-- pot-shaped body: wide rounded shoulders, tapering to a flat base -->
+      <path id="bodyShape" d="M132,150 C98,152 60,162 54,192 C48,222 62,280 82,316 Q88,330 104,330 L200,330 Q216,330 222,316 C242,280 256,222 250,192 C244,162 206,152 178,150 Z"/>
+      <path id="innerShape" d="M133,156 C101,158 66,167 60,193 C55,222 68,278 87,312 Q92,324 106,324 L198,324 Q212,324 217,312 C236,278 249,222 244,193 C238,167 203,158 177,156 Z"/>
+      <clipPath id="inside"><use href="#innerShape"/></clipPath>
+      <clipPath id="bodyClip"><use href="#bodyShape"/></clipPath>
+      <linearGradient id="inkGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2b2b31"/>
+        <stop offset=".4" stop-color="#17171b"/>
+        <stop offset="1" stop-color="#0b0b0e"/>
+      </linearGradient>
+      <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+        <stop offset=".35" stop-color="#dfe7ec" stop-opacity=".25"/>
+        <stop offset="1" stop-color="#b9c6cf" stop-opacity=".45"/>
+      </linearGradient>
+      <radialGradient id="glowGrad">
+        <stop offset="0" stop-color="#ffe39a" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#ffe39a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- shadow + win glow -->
+    <ellipse id="glow" cx="152" cy="230" rx="150" ry="140" fill="url(#glowGrad)" opacity="0"/>
+    <ellipse cx="152" cy="336" rx="96" ry="10" fill="rgba(60,35,10,.25)"/>
+
+    <!-- far wall tint -->
+    <use href="#bodyShape" fill="#dfe8ee" opacity=".35"/>
+
+    <!-- ink -->
+    <g clip-path="url(#inside)">
+      <path id="inkBody" fill="url(#inkGrad)"/>
+      <path id="inkTop" fill="#3d3d45"/>
+      <path id="inkShine" fill="none" stroke="#7d7d8a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <g id="bubbles"></g>
+    </g>
+
+    <!-- glass -->
+    <use href="#bodyShape" fill="url(#glassGrad)"/>
+    <g clip-path="url(#bodyClip)">
+      <path d="M100,321 L204,321 L204,332 L100,332 Z" fill="#e9f0f3" opacity=".5"/>
+      <path d="M152,150 L260,150 L260,335 L152,335 Z" fill="#9fb0bc" opacity=".12"/>
+    </g>
+    <use href="#innerShape" fill="none" stroke="#5d6670" stroke-width="1.2" opacity=".5"/>
+
+    <!-- outline -->
+    <use href="#bodyShape" fill="none" stroke="var(--line)" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- neck and lip -->
+    <path d="M132,124 L178,124 L178,153 L132,153 Z" fill="#e5edf1" opacity=".55"/>
+    <path d="M132,124 L132,152 M178,152 L178,124" fill="none" stroke="var(--line)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M126,112 Q126,106 132,106 L178,106 Q184,106 184,112 L184,122 Q184,128 178,128 L132,128 Q126,128 126,122 Z" fill="#e8eff3" stroke="var(--line)" stroke-width="3.2"/>
+    <ellipse cx="155" cy="109" rx="23" ry="4" fill="#2c2f36" stroke="var(--line)" stroke-width="2.2"/>
+
+    <!-- highlights -->
+    <g fill="none" stroke="#ffffff" stroke-linecap="round">
+      <path d="M70,210 C64,240 70,272 84,302" stroke-width="6" opacity=".75"/>
+      <path d="M82,180 C76,186 72,192 69,199" stroke-width="3.5" opacity=".75"/>
+      <path d="M118,166 C140,160 168,160 192,166" stroke-width="2.2" opacity=".6"/>
+      <path d="M234,214 C238,244 232,274 220,298" stroke-width="4" opacity=".35"/>
+      <path d="M190,222 C194,250 193,272 188,292" stroke-width="2.2" opacity=".5"/>
+      <path d="M137,130 L137,150" stroke-width="3" opacity=".75"/>
+    </g>
+
+    <!-- water droplets on the glass -->
+    <g id="dew"></g>
+
+    <!-- step marks -->
+    <g id="ticks" font-family="IM Fell English SC, Georgia, serif" font-size="12"></g>
+
+    <g id="fx"></g>
+  </svg>
+
+  <div class="counter" id="counter">0 / 5<small>шагов</small></div>
+
+  <div class="row">
+    <button class="primary" id="step">Шаг выполнен верно</button>
+    <button id="reset">Сбросить</button>
+    <label for="total">Всего шагов
+      <select id="total">
+        <option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option><option>12</option>
+      </select>
+    </label>
+  </div>
+  <p class="demo">Кнопки здесь для примера. В продукте прогресс задаётся из кода: inkwell.step(), inkwell.set(n), inkwell.reset(), inkwell.setTotal(n).</p>
+</div>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const art = $('art'), fx = $('fx'), bubblesG = $('bubbles'), ticks = $('ticks'), counter = $('counter');
+  const inkBody = $('inkBody'), inkTop = $('inkTop'), inkShine = $('inkShine');
+  const glow = $('glow'), stepBtn = $('step');
+
+  const BOTTOM = 324, TOP = 172;     // ink surface range
+  const BACK = 9;                    // how much of the ink's top surface shows from slightly above
+  let total = 5, done = 0;
+  let level = 0, target = 0, slosh = 0, t = 0;
+  const bubbles = [], bits = [];
+
+  const yFor = v => BOTTOM - v * (BOTTOM - TOP);
+  // approximate half-width of the body at height y (for dew and bubbles)
+  const halfW = y => y < 200 ? 70 + (y - 160) * 0.6 : 96 - (y - 200) * 0.33;
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+
+  (() => {
+    const dew = $('dew');
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    let n = 0;
+    while (n < 26) {
+      const y = 175 + rnd() * 145, hw = halfW(y) - 10;
+      const x = 152 + (rnd() * 2 - 1) * hw;
+      const r = 1 + rnd() * 2.4;
+      el('circle', { cx: x, cy: y, r, fill: 'rgba(255,255,255,.35)', stroke: 'rgba(40,45,55,.55)', 'stroke-width': .9 }, dew);
+      el('circle', { cx: x - r * .35, cy: y - r * .35, r: r * .35, fill: '#fff' }, dew);
+      n++;
+    }
+  })();
+
+  function drawTicks() {
+    ticks.innerHTML = '';
+    for (let i = 1; i <= total; i++) {
+      const y = yFor(i / total);
+      el('line', { x1: 30, y1: y, x2: 40, y2: y, stroke: '#3a2410', 'stroke-width': i === total ? 2.6 : 1.8, 'stroke-linecap': 'round', opacity: .75 }, ticks);
+      if (total <= 8 || i % 2 === 0 || i === total) {
+        const tx = el('text', { x: 25, y: y + 4, 'text-anchor': 'end', fill: '#3a2410', opacity: .75 }, ticks);
+        tx.textContent = i;
+      }
+    }
+  }
+
+  function render() {
+    counter.innerHTML = `${done} / ${total}<small>${done >= total ? 'готово!' : 'шагов'}</small>`;
+    art.setAttribute('aria-valuemax', total);
+    art.setAttribute('aria-valuenow', done);
+    stepBtn.disabled = done >= total;
+  }
+
+  // ---------- public API ----------
+  function step() {
+    if (done >= total) return;
+    done++;
+    target = done / total;
+    slosh = Math.min(1.8, slosh + 1.2);
+    for (let i = 0; i < 9; i++) {
+      bubbles.push({
+        el: el('circle', { r: 1.5 + Math.random() * 3, fill: 'none', stroke: '#9a9aa8', 'stroke-width': 1.2 }, bubblesG),
+        x: 152 + (Math.random() * 2 - 1) * 45, y: BOTTOM - 4 - Math.random() * 10, vy: -(40 + Math.random() * 60), ph: Math.random() * 6, delay: Math.random() * 0.4
+      });
+    }
+    if (done >= total) setTimeout(celebrate, 650);
+    render();
+  }
+  function set(n) {
+    n = Math.max(0, Math.min(total, Math.round(n)));
+    if (n === done) return;
+    done = n; target = n / total; slosh = 1; render();
+    if (done >= total) setTimeout(celebrate, 650);
+  }
+  function reset() { done = 0; target = 0; level = 0; render(); }
+  function setTotal(n) { total = Math.max(1, n | 0); reset(); drawTicks(); }
+  window.inkwell = { step, set, reset, setTotal, get done() { return done; }, get total() { return total; } };
+
+  function celebrate() {
+    if (done < total) return;
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2, r = 120 + Math.random() * 30;
+      const s = el('path', { d: 'M0,-7 L2,-2 L7,0 L2,2 L0,7 L-2,2 L-7,0 L-2,-2 Z', fill: '#f2b437', stroke: '#3a2410', 'stroke-width': 1.5 }, fx);
+      bits.push({ el: s, x: 152, y: 220, vx: Math.cos(a) * r, vy: Math.sin(a) * r - 60, life: 0 });
+    }
+  }
+
+  // ---------- ink drawing ----------
+  function drawInk() {
+    if (level < 0.004) { inkBody.setAttribute('d', ''); inkTop.setAttribute('d', ''); inkShine.setAttribute('d', ''); return; }
+    const y = yFor(level), amp = 0.8 + slosh * 3.5;
+    const wave = (x, k) => y + Math.sin(x * 0.06 + t * 3.4 + k) * amp + Math.sin(x * 0.13 - t * 2.3) * amp * 0.4;
+    // the surface curves like an ellipse seen from above: front edge dips, back edge rises
+    const bow = x => { const u = (x - 152) / 100; return Math.max(0, 1 - u * u); };
+
+    const front = [], back = [];
+    for (let x = 40; x <= 264; x += 5) front.push([x, wave(x, 0) + bow(x) * BACK * 0.5]);
+    for (let x = 264; x >= 40; x -= 5) back.push([x, wave(x, 1.4) - bow(x) * BACK]);
+    const f = front.map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + p[1].toFixed(1)).join(' ');
+    inkBody.setAttribute('d', `${f} L264,${BOTTOM + 8} L40,${BOTTOM + 8} Z`);
+    inkTop.setAttribute('d', `${f} ${back.map(p => 'L' + p[0] + ',' + p[1].toFixed(1)).join(' ')} Z`);
+    inkShine.setAttribute('d', front.filter(p => p[0] > 95 && p[0] < 210)
+      .map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + (p[1] - 3).toFixed(1)).join(' '));
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+
+    level += (target - level) * Math.min(1, dt * 2.6);
+    slosh *= Math.pow(0.3, dt);
+
+    const surf = yFor(level);
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      if ((b.delay -= dt) > 0) { b.el.setAttribute('opacity', 0); continue; }
+      b.y += b.vy * dt; b.ph += dt * 8;
+      if (b.y < surf + 2 || level < 0.01) { b.el.remove(); bubbles.splice(i, 1); continue; }
+      b.el.setAttribute('cx', (b.x + Math.sin(b.ph) * 2).toFixed(1));
+      b.el.setAttribute('cy', b.y.toFixed(1));
+      b.el.setAttribute('opacity', .8);
+    }
+    for (let i = bits.length - 1; i >= 0; i--) {
+      const b = bits[i]; b.life += dt;
+      b.vy += 260 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.life > 1.1) { b.el.remove(); bits.splice(i, 1); continue; }
+      b.el.setAttribute('transform', `translate(${b.x},${b.y}) rotate(${b.life * 360}) scale(${1 - b.life / 1.2})`);
+    }
+
+    glow.setAttribute('opacity', (done >= total && level > 0.98 ? 0.55 + Math.sin(t * 3) * 0.25 : 0).toFixed(2));
+    drawInk();
+    requestAnimationFrame(frame);
+  }
+
+  stepBtn.onclick = step;
+  $('reset').onclick = reset;
+  $('total').onchange = e => setTotal(+e.target.value);
+
+  drawTicks(); render();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
