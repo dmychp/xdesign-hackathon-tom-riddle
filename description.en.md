@@ -4,28 +4,35 @@
 
 We are building Tom Riddle, an AI tutor that explains to kids how to solve linear equations. It is a web app.
 
+It is a demo: there are no accounts and no server for data. Everything is stored locally, in a database on the device.
+The only server part is a small function that keeps the keys (ElevenLabs, the AI) out of the browser. It stores
+nothing.
+
 **The main requirement:** it works on an iPad and passes its tests in Safari.
 
 ## Built with
 
-- **tldraw** (the free version, tldraw 3) for the page the student writes on.
+- **tldraw** (the free version, tldraw 3) for the infinite canvas the student writes on.
 - **ElevenLabs** for the tutor's voice.
-- **react-pageflip** (MIT, the React wrapper of StPageFlip) to turn the diary's pages with a curling-paper animation.
-  It turns the live page with its tldraw canvas, not a picture of it. Its own gestures are off
-  (`useMouseEvents: false`) so they do not get in the way of drawing; pages are turned from code. The book always shows
-  a two-page spread: in portrait mode the library turns a copy of the page, and the canvas on it is blank. Before we
-  build on it, a prototype checks tldraw inside react-pageflip on an iPad in Safari.
 
 ## Look and feel
 
-The consumption layer looks like a book: Tom Riddle's diary from Harry Potter. The designers are building the diary's
-design system step by step.
+The student works on an infinite tldraw canvas that looks like the diary's paper (the designers will send a reference).
+The book, Tom Riddle's diary from Harry Potter, is the way in:
+
+- Every time the student comes in, the diary opens on the last session, and the animation takes them onto its canvas.
+  A new session starts on the blank page after the last one.
+- Each session is a new canvas. Past sessions are kept as pages of the diary, each showing a small snapshot of its
+  canvas. The student turns the pages to pick one, enters its canvas and can carry on where they left off.
+- On the canvas itself there are no pages and no page turning.
+
+The designers are building the diary's design system step by step.
 
 ## The flow
 
 1. The student puts an equation into the diary: pastes a screenshot or a picture, or writes it by hand with a stylus
    (an Apple Pencil on an iPad works, because it is a web app).
-2. For every question the student writes on the page, Tom, the AI tutor, writes an explanation, either in handwriting or
+2. For every question the student writes on the canvas, Tom, the AI tutor, writes an explanation, either in handwriting or
    as printed text. We have not decided which yet.
 3. Tom never gives the answer. He takes the student only as far as the next step, showing what to think about to
    make it.
@@ -42,7 +49,7 @@ The equations the student writes become an interactive HTML widget: a **frameles
 ### What "frameless" means
 
 - **The look.** Nothing surrounds it: no card, border, background, shadow, title, hint, buttons or text. Only the
-  math, typeset, as if it were written straight on the diary page.
+  math, typeset, as if it were written straight on the canvas.
 - **The check.** There is no Check button. Reaching the answer is the check.
 - **No hints in the widget.** It has no coloured sides, no line through the =, no boxes on the terms and no text. Parts
   that can be moved only take the accent colour when they are pointed at or held. The hints come from Tom.
@@ -56,7 +63,7 @@ what it can take.
 
 ### The whole solution, for 3x − 1 = 2
 
-| Done by | What | The page shows |
+| Done by | What | The canvas shows |
 |---|---|---|
 | student | writes or pastes the equation | 3x − 1 = 2 |
 | drag | −1 across the = | 3x = 2 + 1 |
@@ -97,7 +104,7 @@ the drag they go straight to the next line, 3x = 3. Everything after that works 
   - Ink that is not math for this equation (a note, an arrow, a circle around a term) stays as it is and is not read
     again.
   - If reading fails (no connection, for example), the ink stays and a short note says so. Ink is never lost.
-  - Ink written elsewhere on the page is never read. With two widgets on a page, each reads only what is next to it.
+  - Ink written elsewhere on the canvas is never read. With two widgets on the canvas, each reads only what is next to it.
   - Several lines written before a pause are each taken, in order.
   - A written × that is really an x ("3× = 3") is read as x.
 - **No tool switching.** With the pen chosen, pressing on a term that can be moved drags it. Pressing anywhere else

@@ -5,9 +5,12 @@
 Tom Riddle's Diary: a web app where an AI tutor helps kids solve linear equations. The full product description is in
 `description.en.md` (English) and `description.md`. Read it before writing a spec.
 
-- **tldraw 3** (free version) for the page the student writes on.
+- **tldraw 3** (free version) for the infinite canvas the student writes on. It is the whole UI.
 - **ElevenLabs** for Tom's voice.
-- The UI looks like Tom Riddle's diary. The designers are building its design system step by step.
+- Tom Riddle's diary is the way in: it opens with an animation onto the canvas. Each session is a new canvas, and its
+  pages are past sessions. The designers are building its design system step by step.
+- A demo: no accounts, no server for data. Everything is stored locally, in a database on the device. The only server
+  part is a small function that keeps the API keys out of the browser; it stores nothing.
 
 There is no application code yet. Add build, test and run commands here when they exist.
 
